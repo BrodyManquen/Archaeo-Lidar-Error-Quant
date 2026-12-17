@@ -20,6 +20,10 @@ Every table and figure in the manuscript that derives from the models can be reg
 | `DFM-Creation/` | The DFM scripts, their session record and the Nikouria logs (documentation only; not part of the replication) |
 | `Version-Info.txt` | Open LiDAR Toolbox and QGIS versions |
 
+## Download
+
+The deposit is a split zip archive. Download all four parts (Manquen-et-al-ZenodoUpload-Dec2026.z01, .z02, .z03 and .zip) into one folder, then open the .zip part: on Windows with 7-Zip or WinRAR; on macOS or Linux with 7z x Manquen-et-al-ZenodoUpload-Dec2026.zip, or by first joining the parts with zip -s 0 Manquen-et-al-ZenodoUpload-Dec2026.zip --out full.zip and unzipping full.zip. The same deposit is on Zenodo as a single download: 10.5281/zenodo.25317233.
+
 ## How to reproduce the analyses
 
 1. Install R (4.5.3 was used) and the packages the scripts load: brglm2, dplyr, ggplot2, here, Hmisc, lmtest, openxlsx, patchwork, pROC, readr, readxl, sandwich, sessioninfo, tibble and tidyr. The versions used are listed in `R-Session-Info`.
@@ -171,7 +175,7 @@ The R scripts that produced the digital feature models (DFMs), with their sessio
 3. **`dfm_session_info.txt`**: session information (packages and versions) for the DFM scripts, produced with the sessioninfo package.
 4. **`Logs`**: processing logs of the three lidR runs for the Nikouria (Am-NK) DFM in August 2026: two k = 10 runs that failed to interpolate the north-west of the islet, and the complete k = 30 run used in the analysis.
 
-**Why two DFM scripts:** each script is the one that actually produced the DFMs it covers. Both use the same interpolation: universal kriging with lidR's default spherical variogram (partial sill 0.59, range 874, no nugget), ASPRS classes 2, 6, 9 and 19, and 0.25 m resolution. The 2026 script states the variogram explicitly; the 2023 script relies on the lidR default, which has the same values. They differ only in how the point cloud is read (whole file vs. chunks) and in the k used for Nikouria. In December 2026 the package-installation lines of both scripts were changed to install only missing packages; the processing code of the 2023 script is otherwise unchanged. "OrdKrig" in the file names of their outputs and logs is a legacy label from the 2023 workflow: all DFMs were interpolated with universal kriging (Z ~ X + Y), not ordinary kriging.
+**DFM scripts with different years:** each script is the one that actually produced the DFMs it covers. Both use the same interpolation: universal kriging with lidR's default spherical variogram (partial sill 0.59, range 874, no nugget), ASPRS classes 2, 6, 9 and 19, and 0.25 m resolution. The 2026 script states the variogram explicitly; the 2023 script relies on the lidR default, which has the same values. They differ only in how the point cloud is read (whole file vs. chunks) and in the k used for Nikouria. In December 2026 the package-installation lines of both scripts were changed to install only missing packages; the processing code of the 2023 script is otherwise unchanged. "OrdKrig" in the file names of their outputs and logs is a legacy label from the 2023 workflow: all DFMs were interpolated with universal kriging (Z ~ X + Y), not ordinary kriging.
 
 ## Data not included
 
